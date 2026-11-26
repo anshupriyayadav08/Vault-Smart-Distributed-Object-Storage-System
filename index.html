@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault - Distributed Object Storage</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #0b1120;
+            color: white;
+        }
+
+        .navbar {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            background: #111827;
+            border-bottom: 1px solid #263244;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #38bdf8;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            color: #94a3b8;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 70px 20px 45px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            color: #94a3b8;
+            font-size: 18px;
+        }
+
+        .dashboard {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .card {
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .card h3 {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .card h2 {
+            font-size: 28px;
+        }
+
+        .section {
+            margin-top: 30px;
+            background: #111827;
+            border: 1px solid #263244;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .section h2 {
+            margin-bottom: 20px;
+        }
+
+        .node {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px;
+            border-bottom: 1px solid #263244;
+        }
+
+        .status {
+            color: #22c55e;
+        }
+
+        .repair {
+            color: #f59e0b;
+        }
+
+        .upload {
+            margin-top: 25px;
+            padding: 30px;
+            border: 2px dashed #334155;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #38bdf8;
+            color: #07111f;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            color: #64748b;
+            padding: 40px;
+        }
+
+        @media (max-width: 800px) {
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .navbar {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">🔐 Vault<span>.</span></div>
+
+        <div class="nav-links">
+            <div>Dashboard</div>
+            <div>Storage</div>
+            <div>Nodes</div>
+            <div>Recovery</div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Secure <span>Distributed</span> Storage</h1>
+        <p>
+            Fault-tolerant object storage built for reliability,
+            replication and automatic recovery.
+        </p>
+    </section>
+
+    <main class="dashboard">
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>TOTAL STORAGE</h3>
+                <h2>2.4 TB</h2>
+            </div>
+
+            <div class="card">
+                <h3>OBJECTS</h3>
+                <h2>128</h2>
+            </div>
+
+            <div class="card">
+                <h3>STORAGE NODES</h3>
+                <h2>6</h2>
+            </div>
+
+            <div class="card">
+                <h3>SYSTEM HEALTH</h3>
+                <h2 class="status">98%</h2>
+            </div>
+
+        </div>
+
+        <div class="section">
+            <h2>🖥️ Storage Nodes</h2>
+
+            <div class="node">
+                <span>Node 01</span>
+                <span class="status">● Healthy</span>
+                <span>420 GB</span>
+            </div>
+
+            <div class="node">
+                <span>Node 02</span>
+                <span class="status">● Healthy</span>
+                <span>390 GB</span>
+            </div>
+
+            <div class="node">
+                <span>Node 03</span>
+                <span class="status">● Healthy</span>
+                <span>410 GB</span>
+            </div>
+
+            <div class="node">
+                <span>Node 04</span>
+                <span class="repair">● Repairing</span>
+                <span>380 GB</span>
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>📤 Upload Object</h2>
+
+            <div class="upload">
+
+                <p>Select a file to store securely in Vault.</p>
+
+                <input type="file" id="fileInput">
+
+                <br>
+
+                <button onclick="uploadFile()">
+                    Upload File
+                </button>
+
+                <p id="message"></p>
+
+            </div>
+
+        </div>
+
+        <div class="section">
+
+            <h2>🔄 Recent Activity</h2>
+
+            <div class="node">
+                <span>✓ file.pdf replicated successfully</span>
+                <span class="status">Completed</span>
+            </div>
+
+            <div class="node">
+                <span>✓ Integrity check passed</span>
+                <span class="status">Verified</span>
+            </div>
+
+            <div class="node">
+                <span>⚠ Node 04 failure detected</span>
+                <span class="repair">Repairing</span>
+            </div>
+
+            <div class="node">
+                <span>✓ Replica automatically repaired</span>
+                <span class="status">Completed</span>
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        Vault — Fault-Tolerant Distributed Object Storage
+    </footer>
+
+    <script>
+        function uploadFile() {
+
+            const file = document.getElementById("fileInput").files[0];
+            const message = document.getElementById("message");
+
+            if (!file) {
+                message.innerText = "Please select a file first.";
+                return;
+            }
+
+            message.innerText =
+                file.name + " uploaded successfully and replicated across nodes.";
+        }
+    </script>
+
+</body>
+
+</html>
